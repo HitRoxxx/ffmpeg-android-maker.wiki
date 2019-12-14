@@ -62,6 +62,8 @@ Here are quite different examples of how it can be done:
 
 One more thing to consider in such a script. If the build process doesn't produce a .pc file or the FFmpeg's configure script doesn't use the pkg-config to find the library, then the following variable has to be appended with the -l flag for the library that is being built. The [scripts/libmp3lame](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libmp3lame/build.sh#L18) is an example of it:
 
-`export FFMPEG_EXTRA_LD_FLAGS="${FFMPEG_EXTRA_LD_FLAGS} -lmp3lame"'
+`export FFMPEG_EXTRA_LD_FLAGS="${FFMPEG_EXTRA_LD_FLAGS} -lmp3lame"`
 
 The FFMPEG_EXTRA_LD_FLAGS variable will be passed to FFmpeg's configure script later and the external library will be picked successfully.
+
+Beware that if at least one external library is licensed under GPL, then the whole FFmpeg library will be also under GPL license. Currently the ffmpeg-android-maker ignores license check during the assembling.
