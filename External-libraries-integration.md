@@ -23,8 +23,6 @@ The **libdav1d** in this case is a name of a library and it is used in several o
 
 They both have to be placed in a directory with the name of an external library, like [scripts/libdav1d](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libdav1d), for example.
 
-The idea is that when any of those scripts is executed, it can consider certain variables available that may be used during downloading/building.
-
 ### download.sh
 
 This script has to download the source code of an appropriate library. By any means - that is up to this script. Currently all of existed scripts download an archive with the source code of a library of a certain version. The FFmpeg's source code can come from Git repository also.
@@ -42,3 +40,28 @@ Here are examples of how this script can be implemented:
 * [scripts/libmp3lame/download.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libmp3lame/download.sh)
 
 ### build.sh
+
+This script has to compile a static library from the source code downloaded with download.sh script and place it to a certain place. Only FFmpeg's build.sh produces shared libraries.
+
+The script is executed in the source code directory that was exported as SOURCES_DIR_${library_name}.
+
+This script will be executed for each ABI to build. By default, it will be executed 4 times: for armeabi-v7a, arm64-v8a, x86 and x86_64.
+
+This script relies on a bunch of already exported variables that point to toolchain and sysroot directory, the cross compiler for the specified ABI, the linker, the path to place the result binary and many other stuff. The full list of ABI-specific variables can be found in [scripts/export-build-variables.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/export-build-variables.sh). 
+
+Also there are some variables specific to the host machine, like a number of cores in the CPU. Those variables are listed in [scripts/export-host-variables.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/export-host-variables.sh). Certain variables contain a path to a binary that has to be installed separately, like *meson* and *ninja* for libdav1d building.
+
+Basically, a build.sh script has to execute library-specific mechanism that produces the static library and pass all currently defined variables to that mechanism.
+
+Here are quite different examples of how it can be done:
+
+* [scripts/ffmpeg/build.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/ffmpeg/build.sh)
+* [scripts/libaom/build.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libaom/build.sh)
+* [scripts/libdav1d/build.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libdav1d/build.sh)
+* [scripts/libmp3lame/build.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libmp3lame/build.sh)
+
+One more thing to consider in such a script. If the build process doesn't produce a .pc file or the FFmpeg's configure script doesn't use the pkg-config to find the library, then the following variable has to be appended with the -l flag for the library that is being built. The [scripts/libmp3lame](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libmp3lame/build.sh#L18) is an example of it:
+
+`export FFMPEG_EXTRA_LD_FLAGS="${FFMPEG_EXTRA_LD_FLAGS} -lmp3lame"'
+
+The FFMPEG_EXTRA_LD_FLAGS variable will be passed to FFmpeg's configure script later and the external library will be picked successfully.
