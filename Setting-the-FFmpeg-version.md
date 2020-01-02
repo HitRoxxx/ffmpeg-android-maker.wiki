@@ -1,4 +1,4 @@
-The script can be executed without any arguments. In this case the FFmpeg 4.2.1 will be used.
+The script can be executed without any arguments. In this case the FFmpeg 4.2.2 will be used.
 
 However, it is possible to manually set the the version of FFmpeg to use. Be aware that the script supports FFmpeg 4.1+ only.
 
@@ -6,7 +6,7 @@ For overriding the version you may pass one additional argument to the ffmpeg-an
 
 ## 1. Tar archive of a particular release
 
-The script can download an archive with the source code of a particular FFmpeg release. Those archives are usually available on [this page](http://ffmpeg.org/download.html). By default, the script downloads an archive of FFmpeg 4.2.1. The uncompressed archive is kept across different executions of the script, so the archive for the same version is downloaded only once. 
+The script can download an archive with the source code of a particular FFmpeg release. Those archives are usually available on [this page](http://ffmpeg.org/download.html). By default, the script downloads an archive of FFmpeg 4.2.2. The uncompressed archive is kept across different executions of the script, so the archive for the same version is downloaded only once. 
 This approach is equivalent to the git tag option, but is faster, since the git repo isn't cloned.
 
 Example:
