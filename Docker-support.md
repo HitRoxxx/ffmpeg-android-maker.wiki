@@ -17,7 +17,7 @@ Having Docker installed already means that you are capable of successful executi
 
 ## Usage
 
-There is a prebuilt image available on [Docker Hub](https://hub.docker.com/repository/docker/javernaut/ffmpeg-android-maker) that can be used right away.
+There is a prebuilt image available on [Docker Hub](https://hub.docker.com/r/javernaut/ffmpeg-android-maker) that can be used right away.
 
 ### Image preload (optional)
 
