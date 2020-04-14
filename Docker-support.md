@@ -11,7 +11,9 @@ The main benefit of using Docker is that you don't need to install any software 
 
 ## Setup
 
-The only actual thing is needed to be installed - is the Docker itself. It is supported by macOS, Windows and certain distributions of Linux. Check [this link](https://docs.docker.com/engine/install) out for the actual installation process description.
+First of all, the ffmpeg-android-maker repository has to be downloaded on your machine, as it needs to be provided to the Docker. 
+
+And the only thing is needed to be installed additionally - is the Docker itself. It is supported by macOS, Windows and certain distributions of Linux. Check [this link](https://docs.docker.com/engine/install) out for the actual installation process description.
 
 Having Docker installed already means that you are capable of successful execution of ffmpeg-android-maker.
 
@@ -34,7 +36,7 @@ A Docker image has to be run in a container with `docker run` command. This comm
 The full pattern of the command looks like this:
 
 ```
-docker run \
+docker run --rm \
   -v ${LOCAL_FAM_PATH}:/mnt/ffmpeg-android-maker \
   -e FAM_ARGS="${FAM_ARGS}" \
   javernaut/ffmpeg-android-maker
@@ -49,7 +51,7 @@ Examples:
 1. Compiling the FFmpeg without any external dependencies on Windows (note different slashes):
 
 ```
-docker run ^
+docker run --rm ^
   -v C:\path\to\ffmpeg-android-maker:/mnt/ffmpeg-android-maker ^
   javernaut/ffmpeg-android-maker
 ```
@@ -57,7 +59,7 @@ docker run ^
 2. Compiling everything ffmpeg-android-maker can for now on macOS or Linux:
 
 ```
-docker run \
+docker run --rm \
   -v /absolute/path/to/ffmpeg-android-maker:/mnt/ffmpeg-android-maker \
   -e FAM_ARGS="--enable-libdav1d --enable-libaom --enable-libmp3lame --android-api-level=18" \
   javernaut/ffmpeg-android-maker
