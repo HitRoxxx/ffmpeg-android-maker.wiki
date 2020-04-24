@@ -90,3 +90,7 @@ Examples:
 # GNU Binutils are used
 ./ffmpeg-android-maker.sh 
 ```
+
+## Enabling external libraries
+
+Check out the [separate page](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Supported-external-libraries) for all currently supported external libraries and appropriate flags to enable them individually.
