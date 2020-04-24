@@ -9,13 +9,13 @@ To add a new library to the compilation process several steps should be done:
 In [scripts/parse-arguments.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/parse-arguments.sh) file you need to add a block similar to this:
 
 ```
---enable-libdav1d)
+--enable-libdav1d|-dav1d)
       EXTERNAL_LIBRARIES+=( "libdav1d" )
       shift
     ;;
 ```
 
-The actual value of the *--enable-xxx* has to be picked from the FFmpeg's configure script arguments list.
+The actual value of the *--enable-xxx* has to be picked from the FFmpeg's configure script arguments list. Additional shorter version can be specified too.
 
 The **libdav1d** in this case is a name of a library and it is used in several other places. Stay tuned.
 
@@ -60,10 +60,10 @@ Here are quite different examples of how it can be done:
 * [scripts/libdav1d/build.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libdav1d/build.sh)
 * [scripts/libmp3lame/build.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libmp3lame/build.sh)
 
-One more thing to consider in such a script. If the build process doesn't produce a .pc file or the FFmpeg's configure script doesn't use the pkg-config to find the library, then the following variable has to be appended with the -l flag for the library that is being built. The [scripts/libmp3lame](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libmp3lame/build.sh#L18) is an example of it:
+One more thing. Sometimes an external library needs to add a linker flag to FFmpeg building process. Such a flag can be added via a special variable. The [scripts/libopus](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/libopus/build.sh#L22) is an example of it:
 
-`export FFMPEG_EXTRA_LD_FLAGS="${FFMPEG_EXTRA_LD_FLAGS} -lmp3lame"`
+`export FFMPEG_EXTRA_LD_FLAGS="${FFMPEG_EXTRA_LD_FLAGS} -lm"`
 
-The FFMPEG_EXTRA_LD_FLAGS variable will be passed to FFmpeg's configure script later and the external library will be picked successfully.
+The FFMPEG_EXTRA_LD_FLAGS variable will be passed to FFmpeg's configure script later.
 
-Beware that if at least one external library is licensed under GPL, then the whole FFmpeg library will be also under GPL license. Currently the ffmpeg-android-maker ignores license check during the assembling.
+Beware that if at least one external library is licensed under GPL, then the whole FFmpeg library will be also under GPL license. Currently the ffmpeg-android-maker ignores license check during the assembling and supports only free libraries.
