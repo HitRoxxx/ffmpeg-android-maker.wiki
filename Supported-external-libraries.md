@@ -2,4 +2,4 @@ Currently the ffmpeg-android-maker supports only external libraries in the table
 
 | Library name | Flag to enable | Notes |
 | :---:  | :---: | --- |
-| [libdav1d](https://code.videolan.org/videolan/dav1d) | `--enable-libdav1d` or `-dav1d` | Uses Meson build system. Certain versions of Meson can't build the library for reasons. `0.52.1` and `0.53.2` are ok. 
+| [libdav1d](https://code.videolan.org/videolan/dav1d) | `--enable&8209;libdav1d` or `-dav1d` | Uses Meson build system. Certain versions of Meson can't build the library for reasons. `0.52.1` and `0.53.2` are ok. 
