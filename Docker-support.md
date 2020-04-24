@@ -56,24 +56,24 @@ docker run --rm ^
   javernaut/ffmpeg-android-maker
 ```
 
-2. Compiling everything ffmpeg-android-maker can for now on macOS or Linux:
+2. Compiling FFmpeg with certain external libraries on macOS or Linux:
 
 ```
 docker run --rm \
   -v /absolute/path/to/ffmpeg-android-maker:/mnt/ffmpeg-android-maker \
-  -e FAM_ARGS="--enable-libdav1d --enable-libaom --enable-libmp3lame --android-api-level=18" \
+  -e FAM_ARGS="-dav1d -aom -lame -android=18" \
   javernaut/ffmpeg-android-maker
 ```
 
-\* The **--android-api-level=18** is necessary in this case because the encoder in libaom uses API that is available only since Android API 18. Building only a decoder of libaom doesn't need this flag (the default API level is 16).
+\* The **-android=18** is necessary in this case because the encoder in libaom uses API that is available only since Android API 18. Building only a decoder of libaom doesn't need this flag (the default API level is 16).
 
 Since the ffmpeg-android-maker sources are provided to the image (and not already embedded), you are able to modify it as you want on your workstation and execute it in Docker.
 
 ### How is the image structured?
 
-The image is based on [Ubuntu 19.10](https://hub.docker.com/_/ubuntu). The [Dockerfile](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/tools/docker/Dockerfile) is pretty self-explanatory, so have a look for the actual list of software that is embedded into the image.
+The image is based on [Ubuntu 20.04](https://hub.docker.com/_/ubuntu). The [Dockerfile](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/tools/docker/Dockerfile) is pretty self-explanatory, so have a look for the actual list of software that is embedded into the image.
 
-An image takes about 4.6 Gb of space on your machine.
+An image takes about 4.5 Gb of space on your machine.
 
 ### Build from source
 
