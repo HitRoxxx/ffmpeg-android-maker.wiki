@@ -2,7 +2,7 @@ The ffmpeg-android-maker script supports a lot of argument that can tune the out
 
 ## FFmpeg source code origin
 
-Find the proper description on the separate [page](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Setting-the-FFmpeg-version)
+Find the proper description on the separate [page](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Setting-the-FFmpeg-version).
 
 ## Desired ABIs to build
 
