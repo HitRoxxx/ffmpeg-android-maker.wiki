@@ -11,7 +11,6 @@ In [scripts/parse-arguments.sh](https://github.com/Javernaut/ffmpeg-android-make
 ```
 --enable-libdav1d|-dav1d)
       EXTERNAL_LIBRARIES+=( "libdav1d" )
-      shift
     ;;
 ```
 
