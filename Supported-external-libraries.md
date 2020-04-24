@@ -1,4 +1,4 @@
-Currently the ffmpeg-android-maker supports only external libraries in the table below. The script automatically downloads their source code and builds according to specified [script arguments](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Available-script-arguments).
+Currently the ffmpeg-android-maker supports only external libraries from the table below. The script automatically downloads their source code and builds according to specified [script arguments](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Available-script-arguments).
 
 External libraries don't depend on each other. You are free to enable only those you actually need.
 
