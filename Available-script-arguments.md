@@ -75,7 +75,7 @@ Supported values:
 * gnu
 * llvm
 
-Have a look at [export-build-variables.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/export-build-variables.sh) file to understand what tools are actually used.
+Have a look at [scripts/export-build-variables.sh](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/scripts/export-build-variables.sh) file to understand what tools are actually used.
 
 As a note: `clang` is still used instead of `ld` and `as` in both cases.
 
