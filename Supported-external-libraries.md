@@ -1,5 +1,7 @@
 Currently the ffmpeg-android-maker supports only external libraries from the table below. The script automatically downloads their source code and builds according to specified [script arguments](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Available-script-arguments).
 
+To enable all supported external libraries (from the table below) you can add either `--enable-all-external` or `-all` flag.
+
 External libraries don't depend on each other. You are free to enable only those you actually need.
 
 | Library name | Flag to enable | Notes |
@@ -11,3 +13,4 @@ External libraries don't depend on each other. You are free to enable only those
 |[libspeex](https://www.speex.org)|**&#8209;&#8209;enable&#8209;libspeex** or **&#8209;speex**|
 |[libtwolame](http://www.twolame.org)|**&#8209;&#8209;enable&#8209;libtwolame** or **&#8209;twolame**|Currently without libsndfile dependency|
 |[libwavpack](http://www.wavpack.com)|**&#8209;&#8209;enable&#8209;libwavpack** or **&#8209;wavpack**|
+|[libvpx](https://chromium.googlesource.com/webm/libvpx)|**&#8209;&#8209;enable&#8209;libvpx** or **&#8209;vpx**|The FFmpeg itself supports decoders for VP8 and VP9 and they both have higher priority than libvpx_vp8 and libvpx_vp9. If native vp8 and vp9 aren't needed at all, then they can be disabled with `--disable-decoder=vp8` and `--disable-decoder=vp9` flags for FFMpeg's configure script.|
