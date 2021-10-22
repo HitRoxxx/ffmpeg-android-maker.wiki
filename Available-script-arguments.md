@@ -48,7 +48,7 @@ For example:
 * When `-android=19`, then 32 bit ABIs are compiled against API 19 and 64 bit ABIs are compiled agains API 21.
 * When `-android=24`, then all ABIs are compiled agains API 24.
 
-The default value is `16`.
+The default value is `19`. With NDK r23 it is still possible to use `16`. Starting with NDK r24 APIs 16-18 will be removed;
 
 Sometimes this argument is helpful. For example the encoder of libaom requires API 18. Building only a decoder from this library allows using API 16.
 
@@ -65,7 +65,7 @@ Examples:
 ./ffmpeg-android-maker.sh 
 ```
 
-## Binutils version
+## Binutils version **(isn't supported as of 2.6.0)**
 
 **--binutils=x** or **-binutils=x**
 
