@@ -1,4 +1,4 @@
-The script can be executed without any arguments. In this case the FFmpeg 4.4.1 will be used.
+The script can be executed without any arguments. In this case the FFmpeg 5.0 will be used.
 
 However, it is possible to manually set the the version of FFmpeg to use. Be aware that the script supports FFmpeg 4.1+ only.
 
