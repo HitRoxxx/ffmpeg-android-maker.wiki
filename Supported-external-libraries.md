@@ -15,6 +15,7 @@ External libraries don't depend on each other. You are free to enable only those
 |[libtwolame](http://www.twolame.org)|**&#8209;&#8209;enable&#8209;libtwolame** or **&#8209;twolame**|No|Currently without libsndfile dependency.|
 |[libvpx](https://chromium.googlesource.com/webm/libvpx)|**&#8209;&#8209;enable&#8209;libvpx** or **&#8209;vpx**|No|The FFmpeg itself supports decoders for VP8 and VP9 and they both have higher priority than libvpx_vp8 and libvpx_vp9. If native vp8 and vp9 aren't needed at all, then they can be disabled with `--disable-decoder=vp8` and `--disable-decoder=vp9` flags for FFMpeg's configure script. When LLVM is used for compilation the **&#8209;android=21** flag is required.|
 |[libwavpack](http://www.wavpack.com)|**&#8209;&#8209;enable&#8209;libwavpack** or **&#8209;wavpack**|No|
+|[libwebp](https://chromium.googlesource.com/webm/libwebp)|**&#8209;&#8209;enable&#8209;libwebp** or **&#8209;webp**|No, [but](https://www.webmproject.org/license/software/)|
 |[libx264](https://www.videolan.org/developers/x264.html)|**&#8209;&#8209;enable&#8209;libx264** or **&#8209;x264**|Yes|Enabling this library causes the output binaries and shared libraries of FFmpeg to be under GPL 2 license.|
 
 To enable multiple supported external libraries (from the table above) you can add:
