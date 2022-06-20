@@ -5,6 +5,7 @@ External libraries don't depend on each other. You are free to enable only those
 | Library name | Flag to enable | GPL | Notes |
 | :---:  | :---: | :---: | --- |
 |[libaom](https://aomedia.googlesource.com/aom)| **&#8209;&#8209;enable&#8209;libaom** or **&#8209;aom**|No|The encoder in this library requires Android API at least 18 to be compiled (**&#8209;android=18**). The decoder can be built with this argument set to 16.|
+|[libbluray](https://www.videolan.org/developers/libbluray.html)| **&#8209;&#8209;enable&#8209;libbluray** or **&#8209;bluray**|No|Since the proper dependency management isn't yet implemented, in order to properly build this lib you need to add **&#8209;freetype** arg and it should come **before** the **&#8209;bluray**|
 |[libdav1d](https://code.videolan.org/videolan/dav1d)|**&#8209;&#8209;enable&#8209;libdav1d** or **&#8209;dav1d**|No|Uses Meson build system. Certain versions of Meson can't build the library for reasons. `0.52.1` and `0.53.2` are ok.<br/>Also this library requires `nasm` >= 2.14 and `ninja` >= 1.9.<br/>If installing all necessary software is an issue for you check out the [Docker support](https://github.com/Javernaut/ffmpeg-android-maker/wiki/Docker-support) page.|
 |[libfreetype](https://www.freetype.org)|**&#8209;&#8209;enable&#8209;libfreetype** or **&#8209;freetype**|No|
 |[libfribidi](https://github.com/fribidi/fribidi)|**&#8209;&#8209;enable&#8209;libfribidi** or **&#8209;fribidi**|No|
