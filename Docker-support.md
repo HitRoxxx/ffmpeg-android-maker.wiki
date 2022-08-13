@@ -71,9 +71,9 @@ Since the ffmpeg-android-maker sources are provided to the image (and not alread
 
 ### How is the image structured?
 
-The image is based on [Ubuntu 20.04](https://hub.docker.com/_/ubuntu). The [Dockerfile](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/tools/docker/Dockerfile) is pretty self-explanatory, so have a look for the actual list of software that is embedded into the image.
+The image is based on [Ubuntu 22.04](https://hub.docker.com/_/ubuntu). The [Dockerfile](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/tools/docker/Dockerfile) is pretty self-explanatory, so have a look for the actual list of software that is embedded into the image.
 
-An image takes about 4.5 Gb of space on your machine.
+An image takes about 2.5 Gb of space on your machine.
 
 ### Build from source
 
