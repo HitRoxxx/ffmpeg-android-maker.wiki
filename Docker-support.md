@@ -73,8 +73,6 @@ Since the ffmpeg-android-maker sources are provided to the image (and not alread
 
 The image is based on [Ubuntu 22.04](https://hub.docker.com/_/ubuntu). The [Dockerfile](https://github.com/Javernaut/ffmpeg-android-maker/blob/master/tools/docker/Dockerfile) is pretty self-explanatory, so have a look for the actual list of software that is embedded into the image.
 
-An image takes about 2.5 Gb of space on your machine.
-
 ### Build from source
 
 If you [customize](https://github.com/Javernaut/ffmpeg-android-maker/wiki/External-libraries-integration) the ffmpeg-android-maker to support another external library, then probably you will need an altered Docker image. For that you can build one locally on your machine.
